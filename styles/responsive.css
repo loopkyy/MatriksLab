@@ -1,0 +1,89 @@
+/* ===== Tablet: menu menjadi tombol ===== */
+@media (max-width: 920px) {
+  #menu {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  nav.open {
+    display: flex;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ===== HP: karakter pindah ke bawah teks ===== */
+@media (max-width: 700px) {
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 28px 16px 190px;
+  }
+
+  .robot { width: 118px; left: 2%; bottom: 0; }
+  .cat { width: 122px; right: 2%; bottom: 0; }
+  .blocks { width: 96px; left: calc(50% - 48px); bottom: 8px; }
+  .rocket { width: 44px; left: 2%; top: 0; }
+  .lock { width: 52px; right: 3%; top: 2px; }
+
+  .chip {
+    font-size: 0.68rem;
+    margin-top: 26px;
+  }
+
+  .dot {
+    display: none;
+  }
+
+  .answers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  button.opt {
+    min-height: 52px;
+  }
+
+  .box {
+    padding: 14px;
+  }
+
+  .mx {
+    gap: 5px 6px;
+    padding: 6px 10px;
+  }
+
+  .mx input {
+    width: clamp(3.3rem, 17vw, 4.6rem);
+    padding: 8px 2px;
+  }
+
+  .copy .row button {
+    font-size: 0.92rem;
+    padding: 11px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .confetti {
+    display: none;
+  }
+}

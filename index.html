@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>MatriksLab</title>
+  <meta name="claude:search" content="MatriksLab adalah media belajar dan kalkulator matriks bergaya edutainment dengan karakter kartun. Menghitung determinan, invers, dan SPL aturan Cramer 2x2 dan 3x3 dengan langkah lengkap. Ada sandi Hill Cipher, dan kuis acak.">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/beranda.css">
+  <link rel="stylesheet" href="styles/kuis.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+  <header class="top">
+    <button class="brand" data-go="beranda">
+      <span class="logo" aria-hidden="true">[ ]</span>
+      <span><b>MatriksLab</b><small>Aljabar Linier</small></span>
+    </button>
+    <button id="menu" aria-expanded="false" aria-controls="nav">☰ Menu</button>
+    <nav id="nav" aria-label="Menu">
+      <button data-tab="beranda">Beranda</button>
+      <button data-tab="belajar">Pahami</button>
+      <button data-tab="hitung">Hitung</button>
+      <button data-tab="sandi">Sandi rahasia</button>
+      <button data-tab="kuis" class="cta">Main kuis</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Tab: Beranda ===== -->
+    <section id="t-beranda">
+      <div class="hero">
+        <i class="dot d1" aria-hidden="true"></i>
+        <i class="dot d2" aria-hidden="true"></i>
+        <i class="dot d3" aria-hidden="true"></i>
+        <i class="dot d4" aria-hidden="true"></i>
+        <i class="dot d5" aria-hidden="true"></i>
+        <i class="dot d6" aria-hidden="true"></i>
+        <i class="dot d7" aria-hidden="true"></i>
+        <i class="dot d8" aria-hidden="true"></i>
+
+        <img class="art rocket" src="assets/svg/rocket.svg" alt="" aria-hidden="true">
+        <img class="art lock" src="assets/svg/lock.svg" alt="" aria-hidden="true">
+        <img class="art robot" src="assets/svg/robot.svg" alt="" aria-hidden="true">
+        <img class="art cat" src="assets/svg/cat.svg" alt="" aria-hidden="true">
+        <img class="art blocks" src="assets/svg/blocks.svg" alt="" aria-hidden="true">
+
+        <div class="copy">
+          <p class="chip">Proyek 2 · Determinan, Cramer &amp; Invers</p>
+          <h1><span>Belajar matriks</span> <strong>sambil main</strong></h1>
+          <p>Lihat bentuknya, hitung langkah demi langkah, lalu kirim pesan rahasia ke temanmu. Untuk siswa SMA/SMK/MA dan mahasiswa.</p>
+          <div class="row">
+            <button class="go" data-go="belajar">▶ Mulai belajar</button>
+            <button data-go="hitung">Buka kalkulator</button>
+          </div>
+          <button id="down" class="down">Gulir ke bawah ↓</button>
+        </div>
+      </div>
+
+      <div class="page" id="peta">
+        <h2>Pilih misimu</h2>
+        <div class="cards">
+          <button class="card y" data-go="belajar"><b>1. Pahami</b><span>Geser angka dan lihat arti determinan.</span></button>
+          <button class="card b" data-go="hitung"><b>2. Hitung</b><span>Determinan, invers, dan Cramer dengan langkah.</span></button>
+          <button class="card p" data-go="sandi"><b>3. Sandi rahasia</b><span>Kunci pesan pakai matriks.</span></button>
+          <button class="card m" data-go="kuis"><b>4. Kuis</b><span>Soal acak, 3 nyawa, raih gelar.</span></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="page">
+      <!-- ===== Tab: Pahami ===== -->
+      <section id="t-belajar" hidden>
+        <div class="box">
+          <h2>Determinan = seberapa besar matriks "menarik" bidang</h2>
+          <p>Kolom pertama matriks adalah panah merah muda, kolom kedua panah biru. Keduanya membentuk jajar genjang. <b>Luasnya sama dengan |det|.</b> Geser angkanya.</p>
+          <div class="two">
+            <div>
+              <div id="sliders"></div>
+              <div class="eq" id="geoEq"></div>
+              <p id="geoMsg" class="warn"></p>
+            </div>
+            <div>
+              <svg id="geo" viewBox="-7 -7 14 14" role="img" aria-label="Jajar genjang dari kolom matriks"></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="box p">
+            <h3>Determinan</h3>
+            <p>Satu angka dari matriks persegi. Untuk 2×2:</p>
+            <p class="big">ad − bc</p>
+            <p>Untuk 3×3 pakai <b>ekspansi kofaktor</b>: pilih satu baris, kalikan tiap angka dengan determinan kecil di sisanya, dengan tanda bergantian.</p>
+            <div class="mx" style="grid-template-columns:repeat(3,1.5em)">
+              <span>+</span><span>−</span><span>+</span>
+              <span>−</span><span>+</span><span>−</span>
+              <span>+</span><span>−</span><span>+</span>
+            </div>
+          </div>
+
+          <div class="box b">
+            <h3>Invers</h3>
+            <p>"Tombol undo" untuk matriks: A · A⁻¹ = I.</p>
+            <p class="big">A⁻¹ = adj(A) / det A</p>
+            <p>Kalau det = 0, bidangnya sudah gepeng jadi garis. Tidak bisa dikembalikan, jadi <b>tidak punya invers</b>.</p>
+          </div>
+        </div>
+
+        <div class="box m">
+          <h3>Aturan Cramer: mencari x, y, z tanpa eliminasi</h3>
+          <p class="big">xᵢ = det(Aᵢ) / det(A)</p>
+          <p>Aᵢ adalah matriks A yang kolom ke-i diganti dengan angka di ruas kanan. Contohnya harga jajanan di kantin.</p>
+          <button data-go="hitung" data-preset="kantin">Coba kasus kantin →</button>
+        </div>
+      </section>
+
+      <!-- ===== Tab: Hitung ===== -->
+      <section id="t-hitung" hidden>
+        <div class="box">
+          <h2>Kalkulator langkah demi langkah</h2>
+          <div class="row">
+            <b>Ukuran</b>
+            <button data-n="2">2×2</button>
+            <button data-n="3">3×3</button>
+          </div>
+          <div class="row">
+            <b>Contoh</b>
+            <button data-preset="dua">Latihan 2×2</button>
+            <button data-preset="kantin">Kantin (3 variabel)</button>
+            <button data-preset="tiket">Tiket pensi (2 variabel)</button>
+            <button data-preset="nol">det = 0</button>
+          </div>
+          <p class="note" id="story"></p>
+          <p class="note">Kotak kiri adalah matriks A, kotak kanan adalah b (hasil SPL, hanya untuk Cramer). Boleh isi bilangan bulat, desimal, atau pecahan seperti 1/2.</p>
+          <div class="row scroll">
+            <b>A =</b>
+            <div class="mx" id="inA"></div>
+            <b>b =</b>
+            <div class="mx" id="inB" style="grid-template-columns:auto"></div>
+          </div>
+          <div class="row">
+            <button data-op="det">Determinan</button>
+            <button data-op="adj">Invers (adjoin)</button>
+            <button data-op="gj">Invers (eliminasi baris)</button>
+            <button data-op="cramer">SPL aturan Cramer</button>
+          </div>
+          <div class="row" id="rowPick">
+            <b>Ekspansi baris ke</b>
+            <button data-r="0">1</button>
+            <button data-r="1">2</button>
+            <button data-r="2">3</button>
+          </div>
+        </div>
+        <div class="box" id="out" aria-live="polite"></div>
+      </section>
+
+      <!-- ===== Tab: Sandi rahasia ===== -->
+      <section id="t-sandi" hidden>
+        <div class="box p">
+          <h2>Misi agen rahasia: Hill Cipher</h2>
+          <p>Huruf diubah jadi angka (A=0 … Z=25), dipecah per blok, lalu dikalikan matriks kunci. Penerima membukanya dengan <b>invers kunci</b>, dihitung modulo 26.</p>
+          <p>Kunci sah kalau det-nya tidak habis dibagi 2 dan tidak habis dibagi 13.</p>
+        </div>
+
+        <div class="box">
+          <div class="row">
+            <b>Kunci</b>
+            <button data-k="2">2×2</button>
+            <button data-k="3">3×3</button>
+            <button id="rnd">Acak kunci</button>
+          </div>
+          <div class="row scroll">
+            <b>K =</b>
+            <div class="mx" id="inK"></div>
+          </div>
+          <p id="keyMsg" class="warn"></p>
+          <label for="msg"><b>Pesan</b> <span class="note">(hanya huruf A–Z yang diproses)</span></label>
+          <textarea id="msg">BELAJAR MATRIKS ITU SERU</textarea>
+          <div class="row" style="margin-top:12px">
+            <button class="go" id="enc">Kunci pesan (enkripsi)</button>
+            <button id="dec">Buka pesan (dekripsi)</button>
+          </div>
+        </div>
+        <div class="box" id="cipherOut" aria-live="polite"></div>
+      </section>
+
+      <!-- ===== Tab: Main kuis ===== -->
+      <section id="t-kuis" hidden>
+        <div class="box">
+          <h2>Arena kuis</h2>
+          <div class="meter"><i id="bar"></i></div>
+          <div id="quiz" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Proyek 2 PjBL · Aljabar Linier TI FKOM UNIKU · Modul oleh Heri Herwanto · Sub-CPMK 8–10</footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

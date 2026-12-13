@@ -1,0 +1,109 @@
+/* ===== Halaman beranda: hero & dekorasi ilustrasi ===== */
+.hero {
+  position: relative;
+  min-height: min(640px, calc(100vh - 80px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 16px;
+  text-align: center;
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 620px;
+}
+
+.chip {
+  display: inline-block;
+  background: #fff6d8;
+  color: var(--green);
+  border: 2.5px solid var(--line);
+  border-radius: 99px;
+  box-shadow: 0 4px 0 var(--line);
+  padding: 6px 18px;
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  margin: 8px 0 16px;
+}
+
+h1 span {
+  display: block;
+  font-size: clamp(1.7rem, 4.6vw, 3rem);
+}
+
+h1 strong {
+  display: block;
+  font-size: clamp(3rem, 9vw, 6rem);
+  line-height: 0.95;
+}
+
+.copy .row {
+  justify-content: center;
+  margin: 8px 0 26px;
+}
+
+.copy .row button {
+  font-size: 1rem;
+  padding: 13px 24px;
+}
+
+.down {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+}
+
+.down:hover {
+  box-shadow: none;
+}
+
+.art {
+  position: absolute;
+  height: auto;
+  overflow: visible;
+  animation: float 5s ease-in-out infinite;
+}
+
+.rocket { width: clamp(70px, 10vw, 130px); left: 6%; top: 5%; }
+.lock { width: clamp(80px, 11vw, 150px); right: 6%; top: 8%; animation-delay: -2s; }
+.robot { width: clamp(110px, 19vw, 250px); left: 2%; bottom: 3%; animation-delay: -1s; }
+.cat { width: clamp(110px, 19vw, 250px); right: 2%; bottom: 2%; animation-delay: -3s; }
+.blocks { width: clamp(90px, 13vw, 170px); left: 21%; bottom: 1%; animation: none; }
+
+@keyframes float {
+  50% { translate: 0 -12px; }
+}
+
+.dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f47b36;
+}
+
+.d1 { left: 18%; top: 20%; background: #7a7fc4; }
+.d2 { left: 25%; top: 52%; }
+.d3 { right: 22%; top: 18%; background: var(--green); }
+.d4 { right: 25%; top: 60%; background: var(--pink); }
+.d5 { left: 12%; top: 44%; background: var(--yellow); width: 22px; height: 22px; }
+.d6 { right: 13%; top: 42%; border-radius: 3px; rotate: 20deg; background: #4a6fd4; }
+.d7 { left: 30%; top: 8%; background: var(--yellow); }
+.d8 { right: 33%; top: 5%; }

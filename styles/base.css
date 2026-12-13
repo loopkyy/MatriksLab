@@ -1,0 +1,93 @@
+/* ===== Warna, huruf, reset, dan tombol dasar ===== */
+:root {
+  color-scheme: light;
+  --bg: #fbf3e4;
+  --card: #fffdf8;
+  --fg: #1f1a17;
+  --line: #1f1a17;
+  --muted: #5d534c;
+  --green: #1f8f52;
+  --dark: #14452d;
+  --yellow: #ffc83d;
+  --pink: #f9a0b0;
+  --blue: #9bb8f7;
+  --mint: #8fe0b4;
+  --display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono: 'Space Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 500 16px/1.55 var(--display);
+  overflow-x: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1, h2, h3 {
+  line-height: 1.1;
+  margin: 0 0 10px;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 5vw, 2rem);
+}
+
+p {
+  margin: 0 0 10px;
+  max-width: 65ch;
+}
+
+ul, ol {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 5px;
+}
+
+/* ===== Tombol ===== */
+button {
+  font: 800 0.92rem var(--display);
+  color: var(--fg);
+  background: var(--card);
+  border: 2.5px solid var(--line);
+  border-radius: 99px;
+  box-shadow: 0 4px 0 var(--line);
+  padding: 9px 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--line);
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+button[aria-pressed="true"] {
+  background: var(--yellow);
+}
+
+button.go {
+  background: var(--green);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 4px solid #3566d6;
+  outline-offset: 3px;
+}
